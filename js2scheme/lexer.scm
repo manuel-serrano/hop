@@ -3,8 +3,8 @@
 ;*    -------------------------------------------------------------    */
 ;*    Author      :  Manuel Serrano                                    */
 ;*    Creation    :  Sun Sep  8 07:33:09 2013                          */
-;*    Last change :  Thu May 16 19:58:09 2024 (serrano)                */
-;*    Copyright   :  2013-24 Manuel Serrano                            */
+;*    Last change :  Fri Dec  4 07:48:13 2026 (serrano)                */
+;*    Copyright   :  2013-26 Manuel Serrano                            */
 ;*    -------------------------------------------------------------    */
 ;*    JavaScript lexer                                                 */
 ;*=====================================================================*/
@@ -306,6 +306,9 @@
 	     (the-length))))
       ((: (uncase "0x") (+ xdigit))
        (token 'NUMBER (js-string->number (the-substring 2 (the-length)) 16)
+	  (the-length)))
+      ((: (uncase "0b") (+ (or #\0 #\1)))
+       (token 'NUMBER (js-string->number (the-substring 2 (the-length)) 2)
 	  (the-length)))
       ((: (uncase "0o") (+ odigit))
        (token 'NUMBER (js-string->number (the-substring 2 (the-length)) 8)
